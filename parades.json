@@ -1,0 +1,1494 @@
+{
+  "version": 1,
+  "schema_version": 1,
+  "stops": [
+    {
+      "id": 10161,
+      "name": "Agrònoms",
+      "latitude": 41.628228245847,
+      "longitude": 0.60133946429892
+    },
+    {
+      "id": 10162,
+      "name": "Rovira Roure /Agrònoms",
+      "latitude": 41.629535,
+      "longitude": 0.598037
+    },
+    {
+      "id": 10165,
+      "name": "Ensenyança/Alcalde Porqueres",
+      "latitude": 41.620895619935,
+      "longitude": 0.62290257421682
+    },
+    {
+      "id": 10169,
+      "name": "Ambulatori",
+      "latitude": 41.621455207801,
+      "longitude": 0.6253975050722
+    },
+    {
+      "id": 10171,
+      "name": "Arnau de Vilanova",
+      "latitude": 41.625990731885,
+      "longitude": 0.61072199749663
+    },
+    {
+      "id": 10172,
+      "name": "Av. Artesa",
+      "latitude": 41.60438492732,
+      "longitude": 0.6414191306132
+    },
+    {
+      "id": 10174,
+      "name": "Palauet/Asturies 2",
+      "latitude": 41.609859700791,
+      "longitude": 0.64839590527789
+    },
+    {
+      "id": 10175,
+      "name": "Palauet/Asturies",
+      "latitude": 41.609229302097,
+      "longitude": 0.64731888879419
+    },
+    {
+      "id": 10176,
+      "name": "Audiència/Museu Morera",
+      "latitude": 41.617913000665,
+      "longitude": 0.63006425759621
+    },
+    {
+      "id": 10177,
+      "name": "Auditori",
+      "latitude": 41.62066742724,
+      "longitude": 0.62789674228134
+    },
+    {
+      "id": 10181,
+      "name": "Avinguda Pearson",
+      "latitude": 41.625391127736,
+      "longitude": 0.64088785812464
+    },
+    {
+      "id": 10183,
+      "name": "Jeroni Pujades/Baro de Maials",
+      "latitude": 41.622455196602,
+      "longitude": 0.63583392130374
+    },
+    {
+      "id": 10186,
+      "name": "Blocs Juan Carlos",
+      "latitude": 41.612583934974,
+      "longitude": 0.60939408502531
+    },
+    {
+      "id": 10187,
+      "name": "Garrigues/Blocs la Caixa 2",
+      "latitude": 41.610100918314,
+      "longitude": 0.63338648867408
+    },
+    {
+      "id": 10188,
+      "name": "Garrigues/Blocs la Caixa",
+      "latitude": 41.610237640965,
+      "longitude": 0.63346549265599
+    },
+    {
+      "id": 10189,
+      "name": "Palauet/Boque 2",
+      "latitude": 41.607013596666,
+      "longitude": 0.64469286627457
+    },
+    {
+      "id": 10195,
+      "name": "Gualda / Cami de Montcada",
+      "latitude": 41.643071226778,
+      "longitude": 0.61406258100578
+    },
+    {
+      "id": 10196,
+      "name": "Gualda / Cami de Montcada 2",
+      "latitude": 41.643440855784,
+      "longitude": 0.614166879712
+    },
+    {
+      "id": 10197,
+      "name": "Camps Elisis",
+      "latitude": 41.61368518975,
+      "longitude": 0.63031511601367
+    },
+    {
+      "id": 10198,
+      "name": "Camps Elisis 2",
+      "latitude": 41.613694072296,
+      "longitude": 0.63004147568118
+    },
+    {
+      "id": 10201,
+      "name": "Garrigues/Canal",
+      "latitude": 41.606959263952,
+      "longitude": 0.63740134385571
+    },
+    {
+      "id": 10202,
+      "name": "Garrigues/Canal 2",
+      "latitude": 41.606728725653,
+      "longitude": 0.63757775753235
+    },
+    {
+      "id": 10203,
+      "name": "Cantàbria 2",
+      "latitude": 41.631146156897,
+      "longitude": 0.62192054437586
+    },
+    {
+      "id": 10206,
+      "name": "Cap Balàfia-Pardinyes 2",
+      "latitude": 41.626091958543,
+      "longitude": 0.63058431127857
+    },
+    {
+      "id": 10208,
+      "name": "Ronda/Unio 2",
+      "latitude": 41.61003546396,
+      "longitude": 0.61584416246687
+    },
+    {
+      "id": 10211,
+      "name": "Catalunya",
+      "latitude": 41.611833748809,
+      "longitude": 0.6202890387767
+    },
+    {
+      "id": 10213,
+      "name": "Cavallers",
+      "latitude": 41.612619824156,
+      "longitude": 0.62480368870081
+    },
+    {
+      "id": 10214,
+      "name": "Cavallers 2",
+      "latitude": 41.612760509636,
+      "longitude": 0.62522455010853
+    },
+    {
+      "id": 10216,
+      "name": "Cementiri 2",
+      "latitude": 41.612667277944,
+      "longitude": 0.65577591899898
+    },
+    {
+      "id": 10217,
+      "name": "Cementiri 3",
+      "latitude": 41.610879115358,
+      "longitude": 0.65560049108205
+    },
+    {
+      "id": 10219,
+      "name": "Onze de Setembre 2",
+      "latitude": 41.624832370046,
+      "longitude": 0.6136869504844
+    },
+    {
+      "id": 10220,
+      "name": "Onze de Setembre",
+      "latitude": 41.624633463191,
+      "longitude": 0.61361372236767
+    },
+    {
+      "id": 10222,
+      "name": "Ronda/PiusXII",
+      "latitude": 41.614668127949,
+      "longitude": 0.613405221293
+    },
+    {
+      "id": 10223,
+      "name": "Complex Caparrella",
+      "latitude": 41.598919187265,
+      "longitude": 0.58136329741797
+    },
+    {
+      "id": 10226,
+      "name": "P.Viana/Corts Catalanes",
+      "latitude": 41.624175786689,
+      "longitude": 0.62542966817044
+    },
+    {
+      "id": 10227,
+      "name": "Costa Mangraners/Pla Sta. Maria",
+      "latitude": 41.608322209829,
+      "longitude": 0.66264801353761
+    },
+    {
+      "id": 10229,
+      "name": "Mercat Fleming 2",
+      "latitude": 41.619501688584,
+      "longitude": 0.61500325091355
+    },
+    {
+      "id": 10230,
+      "name": "Garrigues/Dra. Castells",
+      "latitude": 41.611890732408,
+      "longitude": 0.6314915641758
+    },
+    {
+      "id": 10231,
+      "name": "Garrigues/Alacant",
+      "latitude": 41.611941451066,
+      "longitude": 0.63179507106836
+    },
+    {
+      "id": 10235,
+      "name": "Ronda / Enric Granados",
+      "latitude": 41.621765973745,
+      "longitude": 0.61822050475884
+    },
+    {
+      "id": 10236,
+      "name": "Ensenyança/Prat de la Riba",
+      "latitude": 41.620474309581,
+      "longitude": 0.6229723271356
+    },
+    {
+      "id": 10237,
+      "name": "Ronda/Rovira Roure",
+      "latitude": 41.622083689894,
+      "longitude": 0.61834083679591
+    },
+    {
+      "id": 10239,
+      "name": "Escola  Terres de Ponent",
+      "latitude": 41.637733356321,
+      "longitude": 0.6283884514803
+    },
+    {
+      "id": 10240,
+      "name": "Esc. Sant Jordi / Ies",
+      "latitude": 41.644756893994,
+      "longitude": 0.61222624662162
+    },
+    {
+      "id": 10241,
+      "name": "Escorxador",
+      "latitude": 41.611855099301,
+      "longitude": 0.61642583835021
+    },
+    {
+      "id": 10242,
+      "name": "Plaça Espanya/Saracibar",
+      "latitude": 41.61090045882,
+      "longitude": 0.62279917430489
+    },
+    {
+      "id": 10243,
+      "name": "Plaça Espanya",
+      "latitude": 41.610735373338,
+      "longitude": 0.62223870716045
+    },
+    {
+      "id": 10244,
+      "name": "Plaça Espanya / Pont Universitiat",
+      "latitude": 41.610657288319,
+      "longitude": 0.62281760522546
+    },
+    {
+      "id": 10246,
+      "name": "Estació Renfe/Rambla Ferran",
+      "latitude": 41.619758982695,
+      "longitude": 0.63169760904543
+    },
+    {
+      "id": 10247,
+      "name": "Estació Renfe",
+      "latitude": 41.620486878763,
+      "longitude": 0.63216514267674
+    },
+    {
+      "id": 10249,
+      "name": "Extremadura",
+      "latitude": 41.600210625025,
+      "longitude": 0.64369284629288
+    },
+    {
+      "id": 10253,
+      "name": "Gardeny",
+      "latitude": 41.607894328979,
+      "longitude": 0.60859098758003
+    },
+    {
+      "id": 10254,
+      "name": "Dra. Castells/Garrigues",
+      "latitude": 41.611921327756,
+      "longitude": 0.63125576925985
+    },
+    {
+      "id": 10257,
+      "name": "Gualda / Cn Lleida",
+      "latitude": 41.642746828214,
+      "longitude": 0.61846816801791
+    },
+    {
+      "id": 10258,
+      "name": "Hisenda",
+      "latitude": 41.6164216,
+      "longitude": 0.620783
+    },
+    {
+      "id": 10259,
+      "name": "Hisenda 2",
+      "latitude": 41.61677,
+      "longitude": 0.62032
+    },
+    {
+      "id": 10260,
+      "name": "Hospital Santa Maria",
+      "latitude": 41.623625296047,
+      "longitude": 0.61502483807755
+    },
+    {
+      "id": 10261,
+      "name": "Hospital Santa Maria 2",
+      "latitude": 41.622844687211,
+      "longitude": 0.61641032068563
+    },
+    {
+      "id": 10263,
+      "name": "Ronda/Humbert Torres",
+      "latitude": 41.623359113849,
+      "longitude": 0.62034638438926
+    },
+    {
+      "id": 10266,
+      "name": "Instituts",
+      "latitude": 41.607280025426,
+      "longitude": 0.6179129028867
+    },
+    {
+      "id": 10267,
+      "name": "Jeroni Pujades / Rambla",
+      "latitude": 41.623940778915,
+      "longitude": 0.637407706369
+    },
+    {
+      "id": 10268,
+      "name": "Joan Gavarra",
+      "latitude": 41.609870432023,
+      "longitude": 0.66365057271878
+    },
+    {
+      "id": 10269,
+      "name": "Ronda/Segria 2",
+      "latitude": 41.617672415271,
+      "longitude": 0.61365446035474
+    },
+    {
+      "id": 10271,
+      "name": "Mercat Bordeta",
+      "latitude": 41.602459366567,
+      "longitude": 0.6422739059883
+    },
+    {
+      "id": 10272,
+      "name": "Llibertat/La Creu",
+      "latitude": 41.633622120085,
+      "longitude": 0.63036883523682
+    },
+    {
+      "id": 10273,
+      "name": "Llibertat/La Creu 2",
+      "latitude": 41.63227096075,
+      "longitude": 0.63102073297785
+    },
+    {
+      "id": 10275,
+      "name": "la Llum",
+      "latitude": 41.638802626517,
+      "longitude": 0.62786435650876
+    },
+    {
+      "id": 10276,
+      "name": "Parc la Mitjana",
+      "latitude": 41.62767283925,
+      "longitude": 0.64173445182293
+    },
+    {
+      "id": 10277,
+      "name": "Laureà Figuerola",
+      "latitude": 41.633921340574,
+      "longitude": 0.62111019359101
+    },
+    {
+      "id": 10278,
+      "name": "Laureà Figuerola 2",
+      "latitude": 41.63394232006,
+      "longitude": 0.62125348093213
+    },
+    {
+      "id": 10281,
+      "name": "Llivia",
+      "latitude": 41.649047820094,
+      "longitude": 0.63902466530139
+    },
+    {
+      "id": 10283,
+      "name": "Local Social Mangraners",
+      "latitude": 41.608976954023,
+      "longitude": 0.66284571889037
+    },
+    {
+      "id": 10285,
+      "name": "Mercat Balafia 2",
+      "latitude": 41.628307091191,
+      "longitude": 0.6226497814398
+    },
+    {
+      "id": 10286,
+      "name": "Mercat Fleming",
+      "latitude": 41.619876352792,
+      "longitude": 0.61569757497839
+    },
+    {
+      "id": 10288,
+      "name": "Clot de les Granotes",
+      "latitude": 41.623550464399,
+      "longitude": 0.62306402594678
+    },
+    {
+      "id": 10289,
+      "name": "Florida/La Mangrana",
+      "latitude": 41.60840376472,
+      "longitude": 0.66400109417137
+    },
+    {
+      "id": 10292,
+      "name": "Palauet/Garrigues",
+      "latitude": 41.605750657655,
+      "longitude": 0.6412613681794
+    },
+    {
+      "id": 10298,
+      "name": "Marimunt/Picabaix",
+      "latitude": 41.6374596941,
+      "longitude": 0.62691166492687
+    },
+    {
+      "id": 10299,
+      "name": "Pistes d'Atlestisme",
+      "latitude": 41.6468017,
+      "longitude": 0.57196996
+    },
+    {
+      "id": 10300,
+      "name": "Ronda/Pius XII 2",
+      "latitude": 41.613719200577,
+      "longitude": 0.61324820184117
+    },
+    {
+      "id": 10301,
+      "name": "Pla d'Urgell 2",
+      "latitude": 41.602192559477,
+      "longitude": 0.64565485468574
+    },
+    {
+      "id": 10306,
+      "name": "Av. Madrid/Cos-Gayón",
+      "latitude": 41.608689292322,
+      "longitude": 0.61795274440124
+    },
+    {
+      "id": 10308,
+      "name": "P.Viana/Plaça del Treball",
+      "latitude": 41.623624632431,
+      "longitude": 0.62598195293413
+    },
+    {
+      "id": 10310,
+      "name": "Pl.Europa/P.Viana",
+      "latitude": 41.625021501605,
+      "longitude": 0.62351432261335
+    },
+    {
+      "id": 10311,
+      "name": "Passarel·La Maristes",
+      "latitude": 41.608751877029,
+      "longitude": 0.62046798630558
+    },
+    {
+      "id": 10312,
+      "name": "P.Espanya/Catalunya",
+      "latitude": 41.610733204504,
+      "longitude": 0.62169875898597
+    },
+    {
+      "id": 10313,
+      "name": "Ronda/Plaça Europa",
+      "latitude": 41.625109793696,
+      "longitude": 0.62255926229159
+    },
+    {
+      "id": 10314,
+      "name": "Ronda/Plaça Europa 2",
+      "latitude": 41.625092237348,
+      "longitude": 0.6222751694705
+    },
+    {
+      "id": 10315,
+      "name": "Pont Vell/Francesc Macia",
+      "latitude": 41.616367097168,
+      "longitude": 0.62863837703435
+    },
+    {
+      "id": 10318,
+      "name": "Plaça Pagesos",
+      "latitude": 41.612279470984,
+      "longitude": 0.61417736982317
+    },
+    {
+      "id": 10319,
+      "name": "Plaça Pagesos 2",
+      "latitude": 41.611716882186,
+      "longitude": 0.61422441073603
+    },
+    {
+      "id": 10321,
+      "name": "Passarel·La Camps Elisis",
+      "latitude": 41.616853697143,
+      "longitude": 0.63260605737903
+    },
+    {
+      "id": 10322,
+      "name": "Llibertat/Pobla de Segur 2",
+      "latitude": 41.632008622552,
+      "longitude": 0.63140845725441
+    },
+    {
+      "id": 10323,
+      "name": "Llibertat/Pobla de Segur",
+      "latitude": 41.631764900877,
+      "longitude": 0.63108716709985
+    },
+    {
+      "id": 10324,
+      "name": "Mecanova",
+      "latitude": 41.612544365448,
+      "longitude": 0.65734232335922
+    },
+    {
+      "id": 10325,
+      "name": "Baro de Maials/Tortosa",
+      "latitude": 41.620855885492,
+      "longitude": 0.63783009866935
+    },
+    {
+      "id": 10326,
+      "name": "Pont Universitat",
+      "latitude": 41.609161647611,
+      "longitude": 0.62474348743443
+    },
+    {
+      "id": 10327,
+      "name": "Pont Vell/Paeria",
+      "latitude": 41.614757994708,
+      "longitude": 0.62717854232791
+    },
+    {
+      "id": 10328,
+      "name": "Pont Vell/Blondel",
+      "latitude": 41.614365822128,
+      "longitude": 0.62707384164396
+    },
+    {
+      "id": 10330,
+      "name": "P.Viana/Prat de la Riba 2",
+      "latitude": 41.622830413113,
+      "longitude": 0.62787962940682
+    },
+    {
+      "id": 10333,
+      "name": "Ricard Viñes / Prat de la Riba",
+      "latitude": 41.61917664541,
+      "longitude": 0.61984203558836
+    },
+    {
+      "id": 10334,
+      "name": "Ricard Viñes/Balmes",
+      "latitude": 41.618772107019,
+      "longitude": 0.61933507394838
+    },
+    {
+      "id": 10336,
+      "name": "Dra. Castells/Estudi General",
+      "latitude": 41.608437681561,
+      "longitude": 0.62720459338994
+    },
+    {
+      "id": 10337,
+      "name": "Cap Cappont",
+      "latitude": 41.610427394545,
+      "longitude": 0.62942974381031
+    },
+    {
+      "id": 10339,
+      "name": "Pont Vell/Av. Segre",
+      "latitude": 41.615303477016,
+      "longitude": 0.62815252438928
+    },
+    {
+      "id": 10341,
+      "name": "Comtes D`Urgell/Roger de Llúria",
+      "latitude": 41.623761315522,
+      "longitude": 0.63185060167459
+    },
+    {
+      "id": 10345,
+      "name": "Baro de Maials/Sabadell 2",
+      "latitude": 41.627860480734,
+      "longitude": 0.62853541788929
+    },
+    {
+      "id": 10346,
+      "name": "20133 Ricard Viñes/Sanitat",
+      "latitude": 41.6195075,
+      "longitude": 0.6191918
+    },
+    {
+      "id": 10348,
+      "name": "Prat de la Riba/Sant Ruf",
+      "latitude": 41.622943142024,
+      "longitude": 0.62878653954147
+    },
+    {
+      "id": 10351,
+      "name": "Local Social Secà 2",
+      "latitude": 41.635388431915,
+      "longitude": 0.62940658819819
+    },
+    {
+      "id": 10352,
+      "name": "Local Social Secà",
+      "latitude": 41.636433997262,
+      "longitude": 0.62752166668554
+    },
+    {
+      "id": 10353,
+      "name": "Ronda/Segria",
+      "latitude": 41.617431626473,
+      "longitude": 0.61383050230893
+    },
+    {
+      "id": 10354,
+      "name": "Garrigues/Sicoris",
+      "latitude": 41.605975203137,
+      "longitude": 0.63947722169239
+    },
+    {
+      "id": 10355,
+      "name": "Garrigues/Sicoris 2",
+      "latitude": 41.605726908405,
+      "longitude": 0.6396662723641
+    },
+    {
+      "id": 10359,
+      "name": "Caparrella",
+      "latitude": 41.598547123139,
+      "longitude": 0.58625943315438
+    },
+    {
+      "id": 10360,
+      "name": "Ctra. Albesa",
+      "latitude": 41.643698703026,
+      "longitude": 0.63504554503788
+    },
+    {
+      "id": 10373,
+      "name": "Torrevicens 2",
+      "latitude": 41.630850687661,
+      "longitude": 0.63028644491754
+    },
+    {
+      "id": 10374,
+      "name": "Torre Vicens",
+      "latitude": 41.630879359663,
+      "longitude": 0.62924511806614
+    },
+    {
+      "id": 10375,
+      "name": "A.E.M.",
+      "latitude": 41.642309506919,
+      "longitude": 0.62435739802947
+    },
+    {
+      "id": 10376,
+      "name": "Palauet/Almeria 2",
+      "latitude": 41.612011501415,
+      "longitude": 0.65056187814786
+    },
+    {
+      "id": 10377,
+      "name": "Palauet/Almeria",
+      "latitude": 41.612054538154,
+      "longitude": 0.65046430852505
+    },
+    {
+      "id": 10379,
+      "name": "Ronda/Unio",
+      "latitude": 41.610217692666,
+      "longitude": 0.61594545378044
+    },
+    {
+      "id": 10380,
+      "name": "Universitat",
+      "latitude": 41.61329,
+      "longitude": 0.61989
+    },
+    {
+      "id": 10381,
+      "name": "Universitat 2",
+      "latitude": 41.613194825898,
+      "longitude": 0.6196148345914
+    },
+    {
+      "id": 10382,
+      "name": "Comercial Urgell 2",
+      "latitude": 41.639460642542,
+      "longitude": 0.61982584058556
+    },
+    {
+      "id": 10383,
+      "name": "Comercial Urgell",
+      "latitude": 41.639318656615,
+      "longitude": 0.61956612375366
+    },
+    {
+      "id": 10387,
+      "name": "Palau de Congressos",
+      "latitude": 41.620534858915,
+      "longitude": 0.63798584995915
+    },
+    {
+      "id": 10388,
+      "name": "Ciutat del Transport",
+      "latitude": 41.61628269439,
+      "longitude": 0.6469701652918
+    },
+    {
+      "id": 10389,
+      "name": "Av. Indústria P.203",
+      "latitude": 41.617547505275,
+      "longitude": 0.65174108281099
+    },
+    {
+      "id": 10390,
+      "name": "Av. Indústria P.208",
+      "latitude": 41.620147826338,
+      "longitude": 0.65426322280473
+    },
+    {
+      "id": 10391,
+      "name": "Segre Av.Ind./Pau Agustín",
+      "latitude": 41.621626888173,
+      "longitude": 0.65568592124621
+    },
+    {
+      "id": 10392,
+      "name": "Av. Indústria/E.Mies",
+      "latitude": 41.624126357818,
+      "longitude": 0.65820324687729
+    },
+    {
+      "id": 10393,
+      "name": "Av. Indústria P.503",
+      "latitude": 41.626918760732,
+      "longitude": 0.66084373163176
+    },
+    {
+      "id": 10394,
+      "name": "Gros Mercat",
+      "latitude": 41.628715578409,
+      "longitude": 0.66212176224747
+    },
+    {
+      "id": 10395,
+      "name": "J.Segura i Farré P.714",
+      "latitude": 41.628628968746,
+      "longitude": 0.6642910703833
+    },
+    {
+      "id": 10396,
+      "name": "J.Segura i Farré P.708",
+      "latitude": 41.625184721999,
+      "longitude": 0.66410335887658
+    },
+    {
+      "id": 10397,
+      "name": "J.Segura i Farré P.702",
+      "latitude": 41.621743685306,
+      "longitude": 0.66495977857178
+    },
+    {
+      "id": 10402,
+      "name": "els Frares",
+      "latitude": 41.612594621772,
+      "longitude": 0.67785088090113
+    },
+    {
+      "id": 10407,
+      "name": "Baró de Maials/Camí de Corbins",
+      "latitude": 41.622300227617,
+      "longitude": 0.63536479893831
+    },
+    {
+      "id": 10444,
+      "name": "Germanetes dels Pobres",
+      "latitude": 41.650390625133,
+      "longitude": 0.61043512880963
+    },
+    {
+      "id": 10449,
+      "name": "Creu del Batlle 2",
+      "latitude": 41.599814490166,
+      "longitude": 0.59899949345976
+    },
+    {
+      "id": 10462,
+      "name": "Miquel Batllori/Fontanet",
+      "latitude": 41.602991512702,
+      "longitude": 0.6397900126691
+    },
+    {
+      "id": 10463,
+      "name": "Museu de L`Aigua",
+      "latitude": 41.603982116429,
+      "longitude": 0.6367180500293
+    },
+    {
+      "id": 10464,
+      "name": "Miquel Batllori/Ll11",
+      "latitude": 41.606202692594,
+      "longitude": 0.62996509067124
+    },
+    {
+      "id": 10465,
+      "name": "Estudi General/Joan Fuster",
+      "latitude": 41.607480514789,
+      "longitude": 0.6275303613392
+    },
+    {
+      "id": 10466,
+      "name": "Tanatori",
+      "latitude": 41.631813770053,
+      "longitude": 0.61057696510375
+    },
+    {
+      "id": 10468,
+      "name": "Arquitecte Celles",
+      "latitude": 41.628289743198,
+      "longitude": 0.60710476260496
+    },
+    {
+      "id": 10469,
+      "name": "Castell de Gardeny",
+      "latitude": 41.631194008525,
+      "longitude": 0.60213003872991
+    },
+    {
+      "id": 10472,
+      "name": "Pont Universitat 2",
+      "latitude": 41.609171262472,
+      "longitude": 0.62440464990777
+    },
+    {
+      "id": 10473,
+      "name": "Estudi General/Joan Fuster 2",
+      "latitude": 41.607389939887,
+      "longitude": 0.62726961521233
+    },
+    {
+      "id": 10474,
+      "name": "Miquel Batllori/Ll11 2",
+      "latitude": 41.606120212502,
+      "longitude": 0.62989611218182
+    },
+    {
+      "id": 10475,
+      "name": "Museu de L`Aigua 2",
+      "latitude": 41.603890887208,
+      "longitude": 0.63666138391734
+    },
+    {
+      "id": 10476,
+      "name": "Miquel Batllori/Fontanet 2",
+      "latitude": 41.602891038962,
+      "longitude": 0.63972168089537
+    },
+    {
+      "id": 10793,
+      "name": "Baro de Maials-Comtes D`Urgell",
+      "latitude": 41.623966537143,
+      "longitude": 0.63274722822737
+    },
+    {
+      "id": 10794,
+      "name": "Cap Balàfia-Pardinyes",
+      "latitude": 41.626099352952,
+      "longitude": 0.63055561545066
+    },
+    {
+      "id": 10795,
+      "name": "Baro de Maials/Sabadell",
+      "latitude": 41.627740020665,
+      "longitude": 0.62837178176006
+    },
+    {
+      "id": 10796,
+      "name": "Baro de Maials/Vic",
+      "latitude": 41.629138327538,
+      "longitude": 0.62630382589594
+    },
+    {
+      "id": 10798,
+      "name": "Mercat Balafia",
+      "latitude": 41.629251252616,
+      "longitude": 0.62195400699636
+    },
+    {
+      "id": 10808,
+      "name": "Jardins de les Magnolies",
+      "latitude": 41.629671291621,
+      "longitude": 0.62333124575239
+    },
+    {
+      "id": 10809,
+      "name": "Baro de Maials/Vic 2",
+      "latitude": 41.629612079507,
+      "longitude": 0.6261303839007
+    },
+    {
+      "id": 10814,
+      "name": "Cami de Rufea 2",
+      "latitude": 41.607481569209,
+      "longitude": 0.61590546440992
+    },
+    {
+      "id": 10815,
+      "name": "del Verderol",
+      "latitude": 41.646765877351,
+      "longitude": 0.63654804165491
+    },
+    {
+      "id": 10816,
+      "name": "C.E.I.P. Llívia",
+      "latitude": 41.650252058083,
+      "longitude": 0.64111546479613
+    },
+    {
+      "id": 10817,
+      "name": "Antoni Vilaplana",
+      "latitude": 41.649948281147,
+      "longitude": 0.64204097079073
+    },
+    {
+      "id": 11604,
+      "name": "Cobriment de Vies",
+      "latitude": 41.624511951509,
+      "longitude": 0.63080675749173
+    },
+    {
+      "id": 11605,
+      "name": "Cobriment de Vies 2",
+      "latitude": 41.624416913639,
+      "longitude": 0.63100228918193
+    },
+    {
+      "id": 11606,
+      "name": "Barris Nord",
+      "latitude": 41.626095874067,
+      "longitude": 0.63317258189454
+    },
+    {
+      "id": 11608,
+      "name": "Prat de la Riba/P.Viana",
+      "latitude": 41.622626934488,
+      "longitude": 0.6274940814435
+    },
+    {
+      "id": 11609,
+      "name": "Ambulatori/Pallars",
+      "latitude": 41.621516543902,
+      "longitude": 0.62487914071422
+    },
+    {
+      "id": 11610,
+      "name": "Cami de Rufea",
+      "latitude": 41.605332634861,
+      "longitude": 0.61446944450277
+    },
+    {
+      "id": 11611,
+      "name": "Ton Sirera",
+      "latitude": 41.606677233311,
+      "longitude": 0.61763584985347
+    },
+    {
+      "id": 11616,
+      "name": "Baladre",
+      "latitude": 41.630585,
+      "longitude": 0.595297
+    },
+    {
+      "id": 11697,
+      "name": "Sant Ruf/Rosa Parks",
+      "latitude": 41.623909117981,
+      "longitude": 0.62778005644557
+    },
+    {
+      "id": 12535,
+      "name": "Onze de Setembre/Fleming",
+      "latitude": 41.622579989657,
+      "longitude": 0.61095603508758
+    },
+    {
+      "id": 12688,
+      "name": "Segon Passeig de Ronda",
+      "latitude": 41.624764396174,
+      "longitude": 0.62602022467115
+    },
+    {
+      "id": 12873,
+      "name": "Ambulatori/Guàrdia Urbana",
+      "latitude": 41.621206817941,
+      "longitude": 0.62512969932094
+    },
+    {
+      "id": 12899,
+      "name": "Alcarràs",
+      "latitude": 41.614539078593,
+      "longitude": 0.66853216095706
+    },
+    {
+      "id": 12900,
+      "name": "els Frares Sud",
+      "latitude": 41.611960983631,
+      "longitude": 0.67152926239075
+    },
+    {
+      "id": 12901,
+      "name": "Neoparc",
+      "latitude": 41.614697512811,
+      "longitude": 0.65993345092191
+    },
+    {
+      "id": 12902,
+      "name": "Ctra. Tarragona",
+      "latitude": 41.613423356681,
+      "longitude": 0.65663120537031
+    },
+    {
+      "id": 12903,
+      "name": "Cementiri",
+      "latitude": 41.611231,
+      "longitude": 0.65523
+    },
+    {
+      "id": 13029,
+      "name": "Parc Cientific",
+      "latitude": 41.606628,
+      "longitude": 0.606995
+    },
+    {
+      "id": 13030,
+      "name": "P.Viana/Prat de la Riba",
+      "latitude": 41.622244512184,
+      "longitude": 0.62840529872994
+    },
+    {
+      "id": 13031,
+      "name": "Alcalde Porqueres/Pl. Europa 2",
+      "latitude": 41.626571315452,
+      "longitude": 0.62280897097846
+    },
+    {
+      "id": 13033,
+      "name": "Alcalde Porqueres/Pl. Europa",
+      "latitude": 41.627107829345,
+      "longitude": 0.62256547811225
+    },
+    {
+      "id": 13034,
+      "name": "Palauet/Boque",
+      "latitude": 41.607281408283,
+      "longitude": 0.64475758343354
+    },
+    {
+      "id": 13035,
+      "name": "Parc Joan Oro",
+      "latitude": 41.604983116584,
+      "longitude": 0.63371761065009
+    },
+    {
+      "id": 13036,
+      "name": "Parc Joan Oro 2",
+      "latitude": 41.604891885985,
+      "longitude": 0.63366094802621
+    },
+    {
+      "id": 13037,
+      "name": "Partida Mariola",
+      "latitude": 41.609017561154,
+      "longitude": 0.60630543022093
+    },
+    {
+      "id": 13038,
+      "name": "Passarel·La Camps Elisis 2",
+      "latitude": 41.616959844286,
+      "longitude": 0.63347813396469
+    },
+    {
+      "id": 13040,
+      "name": "Enric Granados/Rovira Roure",
+      "latitude": 41.621359100529,
+      "longitude": 0.61797571187537
+    },
+    {
+      "id": 13041,
+      "name": "Pl.Enric Granados/Rovira Roure 2",
+      "latitude": 41.621365851197,
+      "longitude": 0.61827804312816
+    },
+    {
+      "id": 13042,
+      "name": "Pla D`Urgell",
+      "latitude": 41.603037478571,
+      "longitude": 0.64606843487877
+    },
+    {
+      "id": 13043,
+      "name": "Recorrido",
+      "latitude": 41.627013047221,
+      "longitude": 0.64017074829803
+    },
+    {
+      "id": 13044,
+      "name": "Rambla Corregidor Escofet 2",
+      "latitude": 41.624041241011,
+      "longitude": 0.63681354670075
+    },
+    {
+      "id": 13047,
+      "name": "Vila Montcada",
+      "latitude": 41.628571826964,
+      "longitude": 0.6127120658175
+    },
+    {
+      "id": 13048,
+      "name": "Dra Castells/Estudi General 2",
+      "latitude": 41.608210861068,
+      "longitude": 0.62726969738412
+    },
+    {
+      "id": 13049,
+      "name": "Dra. Castells/Garrigues 2",
+      "latitude": 41.611771214697,
+      "longitude": 0.63155534016937
+    },
+    {
+      "id": 13050,
+      "name": "Rosa Parks/Amb. Espens",
+      "latitude": 41.627815331954,
+      "longitude": 0.63158603876232
+    },
+    {
+      "id": 13051,
+      "name": "Rosa Parks/Amb. Espens 2",
+      "latitude": 41.627799310942,
+      "longitude": 0.63168265583871
+    },
+    {
+      "id": 13052,
+      "name": "Escola la Mitjana",
+      "latitude": 41.626889923431,
+      "longitude": 0.63738166996919
+    },
+    {
+      "id": 13054,
+      "name": "Escola Pardinyes",
+      "latitude": 41.624568893754,
+      "longitude": 0.63882281108393
+    },
+    {
+      "id": 13055,
+      "name": "P.Espanya/Joana Raspall",
+      "latitude": 41.610077520555,
+      "longitude": 0.62218703466192
+    },
+    {
+      "id": 13056,
+      "name": "Arnau de Vilanova 2",
+      "latitude": 41.626170937709,
+      "longitude": 0.61087749332872
+    },
+    {
+      "id": 13057,
+      "name": "Audiència / Museu Morera 2",
+      "latitude": 41.618482568988,
+      "longitude": 0.63109722638478
+    },
+    {
+      "id": 13058,
+      "name": "P.Espanya/Av.Madrid",
+      "latitude": 41.61032204897,
+      "longitude": 0.62172142564305
+    },
+    {
+      "id": 13059,
+      "name": "Av. Artesa 2",
+      "latitude": 41.603404950541,
+      "longitude": 0.64150283437437
+    },
+    {
+      "id": 13060,
+      "name": "Garcia Lorca-N240",
+      "latitude": 41.61070477194,
+      "longitude": 0.66331323737609
+    },
+    {
+      "id": 13061,
+      "name": "Ies Maria Rubies/Centre",
+      "latitude": 41.605525940888,
+      "longitude": 0.64699340220575
+    },
+    {
+      "id": 13062,
+      "name": "Instituts/Cami de Rufea",
+      "latitude": 41.606308846319,
+      "longitude": 0.61420546916314
+    },
+    {
+      "id": 13063,
+      "name": "Jeroni Pujades/Baro de Maials 2",
+      "latitude": 41.622321675564,
+      "longitude": 0.63599295408072
+    },
+    {
+      "id": 13064,
+      "name": "la Llotja",
+      "latitude": 41.619146605543,
+      "longitude": 0.63622192548314
+    },
+    {
+      "id": 13065,
+      "name": "la Llotja 2",
+      "latitude": 41.6193957674,
+      "longitude": 0.63627864347179
+    },
+    {
+      "id": 13066,
+      "name": "Mercat Bordeta/Av. Artesa",
+      "latitude": 41.602557858866,
+      "longitude": 0.64191766902944
+    },
+    {
+      "id": 13067,
+      "name": "Mercat Bordeta/Pl. Sant Jordi 2",
+      "latitude": 41.602319892242,
+      "longitude": 0.64261028486178
+    },
+    {
+      "id": 13068,
+      "name": "Barris Nord 2",
+      "latitude": 41.62521963648,
+      "longitude": 0.63374606051593
+    },
+    {
+      "id": 13070,
+      "name": "Cantàbria",
+      "latitude": 41.631133184639,
+      "longitude": 0.6217289508649
+    },
+    {
+      "id": 13071,
+      "name": "Cap Balàfia-Pardinyes/Rosa Parks",
+      "latitude": 41.626131715938,
+      "longitude": 0.63030329846755
+    },
+    {
+      "id": 13072,
+      "name": "Cap Cappont 2",
+      "latitude": 41.610159036944,
+      "longitude": 0.62965220087285
+    },
+    {
+      "id": 13073,
+      "name": "Caparrella 2",
+      "latitude": 41.598086966619,
+      "longitude": 0.58664853405009
+    },
+    {
+      "id": 13074,
+      "name": "Cardenal Cisneros",
+      "latitude": 41.610372818704,
+      "longitude": 0.61083950820938
+    },
+    {
+      "id": 13076,
+      "name": "Centre/Ies Maria Rúbies",
+      "latitude": 41.604757018808,
+      "longitude": 0.64550941242739
+    },
+    {
+      "id": 13077,
+      "name": "Ciutat Jardí",
+      "latitude": 41.627010831553,
+      "longitude": 0.60710406505194
+    },
+    {
+      "id": 13078,
+      "name": "Clot de les Granotes 2",
+      "latitude": 41.623606694513,
+      "longitude": 0.62316998682539
+    },
+    {
+      "id": 13080,
+      "name": "Ctra. Albesa 2",
+      "latitude": 41.641736384075,
+      "longitude": 0.63621622473136
+    },
+    {
+      "id": 13082,
+      "name": "Ensenyança/Humbert Torres",
+      "latitude": 41.62036378188,
+      "longitude": 0.62226893075005
+    },
+    {
+      "id": 13102,
+      "name": "Rambla Corregidor Escofet",
+      "latitude": 41.624172184451,
+      "longitude": 0.63590743470445
+    },
+    {
+      "id": 13175,
+      "name": "Academia_Catalunya",
+      "latitude": 41.611332935123,
+      "longitude": 0.61978060311882
+    },
+    {
+      "id": 13176,
+      "name": "Academia_Templers",
+      "latitude": 41.61070870353,
+      "longitude": 0.61790746590117
+    },
+    {
+      "id": 13177,
+      "name": "Germans Izquierdo / Cap",
+      "latitude": 41.613362051882,
+      "longitude": 0.61209726866603
+    },
+    {
+      "id": 13178,
+      "name": "Mariola / Venus",
+      "latitude": 41.612132197448,
+      "longitude": 0.61283001398147
+    },
+    {
+      "id": 13179,
+      "name": "Pujada Gardeny",
+      "latitude": 41.609790775675,
+      "longitude": 0.61370551201185
+    },
+    {
+      "id": 13200,
+      "name": "els Frares_Carrer C",
+      "latitude": 41.612783774032,
+      "longitude": 0.67435590733659
+    },
+    {
+      "id": 13506,
+      "name": "Pont Princep de Viana",
+      "latitude": 41.61981012739,
+      "longitude": 0.63302233357034
+    },
+    {
+      "id": 13693,
+      "name": "Agronoms/Cami Boixadors",
+      "latitude": 41.629221172753,
+      "longitude": 0.59981753965576
+    },
+    {
+      "id": 14399,
+      "name": "Pont de Suert",
+      "latitude": 41.612330069394,
+      "longitude": 0.63581228256226
+    },
+    {
+      "id": 14400,
+      "name": "Agustins/Garrigues",
+      "latitude": 41.609987757621,
+      "longitude": 0.63454627990723
+    },
+    {
+      "id": 14401,
+      "name": "Barcelona/Riu Ebre",
+      "latitude": 41.60780580165,
+      "longitude": 0.63154220581055
+    },
+    {
+      "id": 14402,
+      "name": "Alacant/Garrigues",
+      "latitude": 41.612137553826,
+      "longitude": 0.63188552856445
+    },
+    {
+      "id": 18043,
+      "name": "Mercat Bordeta/Pl.Sant Jordi",
+      "latitude": 41.6022,
+      "longitude": 0.642313
+    },
+    {
+      "id": 18045,
+      "name": "Creu del Batlle",
+      "latitude": 41.599740979902,
+      "longitude": 0.59777469444275
+    },
+    {
+      "id": 25044,
+      "name": "Jardins de les Magnolies2",
+      "latitude": 41.62954,
+      "longitude": 0.62312
+    },
+    {
+      "id": 25062,
+      "name": "Galileo Galilei",
+      "latitude": 41.609255,
+      "longitude": 0.611576
+    },
+    {
+      "id": 25228,
+      "name": "Av. Ciutat Jardi",
+      "latitude": 41.626182644712,
+      "longitude": 0.59646348346711
+    },
+    {
+      "id": 25229,
+      "name": "Olivera",
+      "latitude": 41.627739,
+      "longitude": 0.592202
+    },
+    {
+      "id": 25231,
+      "name": "Roure",
+      "latitude": 41.622408,
+      "longitude": 0.602207
+    },
+    {
+      "id": 27480,
+      "name": "Enric Farreny",
+      "latitude": 41.623764624271,
+      "longitude": 0.61272007173769
+    },
+    {
+      "id": 27481,
+      "name": "Av. Pinyana",
+      "latitude": 41.627904229433,
+      "longitude": 0.61263289994471
+    }
+  ]
+}
