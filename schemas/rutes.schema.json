@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/rutes.schema.json",
+  "title": "Lleidabus Routes Data (rutes.json)",
+  "description": "Schema for versioned rutes.json files consumed by the lleidabus app.",
+  "type": "object",
+  "required": ["version", "schema_version", "routes"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "service_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": { "const": 1 }
+        },
+        "required": ["version"]
+      },
+      "then": {
+        "properties": {
+          "routes": {
+            "items": {
+              "properties": {
+                "map": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/v2Map" },
+                    { "$ref": "#/$defs/v1Map" }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "routes": {
+            "items": {
+              "properties": {
+                "map": {
+                  "$ref": "#/$defs/v2Map"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "route": {
+      "type": "object",
+      "required": ["line", "operator_id", "color", "name", "source", "map", "text_color"],
+      "properties": {
+        "line": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operator_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "text_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "map": {
+          "type": "object"
+        }
+      }
+    },
+    "v2Map": {
+      "type": "object",
+      "required": ["variants"],
+      "properties": {
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variant"
+          }
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "name", "stop_ids", "branches"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stop_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/branch"
+          }
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "required": ["from_stop_id", "merge_stop_id", "options"],
+      "properties": {
+        "from_stop_id": {
+          "type": "integer"
+        },
+        "merge_stop_id": {
+          "type": "integer"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "v1Map": {
+      "type": "object",
+      "required": ["stop_ids", "connections"],
+      "properties": {
+        "stop_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stop_ids", "closed"],
+            "properties": {
+              "stop_ids": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "closed": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "itinerary": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
