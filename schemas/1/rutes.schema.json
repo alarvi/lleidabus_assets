@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/rutes.schema.json",
+  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/1/rutes.schema.json",
   "title": "Lleidabus Routes Data (rutes.json)",
   "description": "Schema for versioned rutes.json files consumed by the lleidabus app.",
   "type": "object",
@@ -12,7 +12,7 @@
     },
     "schema_version": {
       "type": "integer",
-      "minimum": 1
+      "const": 1
     },
     "service_date": {
       "type": "string",

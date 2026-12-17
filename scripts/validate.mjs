@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
+const DATA_FILE_RE = /^(\d+)\/(parades|rutes)\.json$/;
+const SCHEMA_FILE_RE = /^schemas\/(\d+)\//;
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -20,19 +23,78 @@ function isNonEmptyString(value) {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function validateParades(data, expectedVersion, filePath) {
-  const errors = [];
+function parseArgs(argv) {
+  let rootDir = process.cwd();
+  let baseRef = null;
 
-  if (!isPlainObject(data)) {
-    return [`${filePath}: root must be an object`];
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--base') {
+      baseRef = argv[i + 1] ?? null;
+      if (!baseRef) {
+        throw new Error('--base requires a git ref argument');
+      }
+      i += 1;
+    } else if (arg === '--root') {
+      const next = argv[i + 1];
+      if (!next) {
+        throw new Error('--root requires a directory argument');
+      }
+      rootDir = next;
+      i += 1;
+    } else if (!arg.startsWith('-')) {
+      rootDir = arg;
+    } else {
+      throw new Error(`Unknown argument: ${arg}`);
+    }
   }
+
+  return { rootDir: resolve(rootDir), baseRef };
+}
+
+function listVersionDirs(rootDir) {
+  return readdirSync(rootDir)
+    .filter((entry) => /^\d+$/.test(entry) && statSync(join(rootDir, entry)).isDirectory())
+    .sort((a, b) => Number(a) - Number(b));
+}
+
+function loadSchemaForFile(rootDir, schemaVersion, kind, filePath) {
+  const schemaDir = join(rootDir, 'schemas', String(schemaVersion));
+  if (!existsSync(schemaDir) || !statSync(schemaDir).isDirectory()) {
+    return {
+      error: `${filePath}: schema_version ${schemaVersion} has no schema folder at schemas/${schemaVersion}/`,
+    };
+  }
+
+  const schemaRelPath = join('schemas', String(schemaVersion), `${kind}.schema.json`);
+  const schemaAbsPath = join(rootDir, schemaRelPath);
+  if (!existsSync(schemaAbsPath)) {
+    return {
+      error: `${filePath}: missing schema file ${schemaRelPath}`,
+    };
+  }
+
+  try {
+    const schema = JSON.parse(readFileSync(schemaAbsPath, 'utf8'));
+    const expectedConst = schema?.properties?.schema_version?.const;
+    if (expectedConst !== undefined && expectedConst !== schemaVersion) {
+      return {
+        error: `${schemaRelPath}: schema_version const (${expectedConst}) does not match folder (${schemaVersion})`,
+      };
+    }
+    return { schema, schemaRelPath };
+  } catch (err) {
+    return {
+      error: `${schemaRelPath}: failed to parse schema JSON (${err.message})`,
+    };
+  }
+}
+
+function validateParadesV1(data, expectedVersion, filePath) {
+  const errors = [];
 
   if (!isFiniteInt(data.version, 1) || data.version !== expectedVersion) {
     errors.push(`${filePath}: version must be integer ${expectedVersion}, got ${JSON.stringify(data.version)}`);
-  }
-
-  if (!isFiniteInt(data.schema_version, 1)) {
-    errors.push(`${filePath}: schema_version must be an integer >= 1`);
   }
 
   if (!Array.isArray(data.stops)) {
@@ -123,19 +185,11 @@ function validateVariant(variant, prefix, errors) {
   }
 }
 
-function validateRutes(data, expectedVersion, filePath) {
+function validateRutesV1(data, expectedVersion, filePath) {
   const errors = [];
-
-  if (!isPlainObject(data)) {
-    return [`${filePath}: root must be an object`];
-  }
 
   if (!isFiniteInt(data.version, 1) || data.version !== expectedVersion) {
     errors.push(`${filePath}: version must be integer ${expectedVersion}, got ${JSON.stringify(data.version)}`);
-  }
-
-  if (!isFiniteInt(data.schema_version, 1)) {
-    errors.push(`${filePath}: schema_version must be an integer >= 1`);
   }
 
   if (data.service_date !== undefined && !isNonEmptyString(data.service_date)) {
@@ -224,46 +278,124 @@ function validateRutes(data, expectedVersion, filePath) {
   return errors;
 }
 
-function main() {
-  const rootDir = resolve(process.argv[2] ?? process.cwd());
-  const versionDirs = readdirSync(rootDir)
-    .filter((entry) => /^\d+$/.test(entry) && statSync(join(rootDir, entry)).isDirectory())
-    .sort((a, b) => Number(a) - Number(b));
+const VALIDATORS = {
+  1: {
+    parades: validateParadesV1,
+    rutes: validateRutesV1,
+  },
+};
 
-  if (versionDirs.length === 0) {
-    console.error(`No numeric version directories found in ${rootDir}`);
-    process.exit(1);
+function validateDataFile(rootDir, relPath) {
+  const match = relPath.match(DATA_FILE_RE);
+  if (!match) {
+    return [`${relPath}: unexpected file path (expected <version>/(parades|rutes).json)`];
+  }
+
+  const expectedVersion = Number(match[1]);
+  const kind = match[2];
+  const absPath = join(rootDir, relPath);
+
+  let data;
+  try {
+    data = JSON.parse(readFileSync(absPath, 'utf8'));
+  } catch (err) {
+    return [`${relPath}: failed to read/parse JSON (${err.message})`];
+  }
+
+  if (!isPlainObject(data)) {
+    return [`${relPath}: root must be an object`];
+  }
+
+  if (!isFiniteInt(data.schema_version, 1)) {
+    return [`${relPath}: schema_version is missing or not an integer >= 1`];
+  }
+
+  const schemaVersion = data.schema_version;
+  const schemaResult = loadSchemaForFile(rootDir, schemaVersion, kind, relPath);
+  if (schemaResult.error) {
+    return [schemaResult.error];
+  }
+
+  const validator = VALIDATORS[schemaVersion]?.[kind];
+  if (!validator) {
+    return [`${relPath}: no validator registered for schema_version ${schemaVersion} (${kind})`];
+  }
+
+  const errors = validator(data, expectedVersion, relPath);
+  if (errors.length === 0) {
+    console.log(`Validated ${relPath} against ${schemaResult.schemaRelPath}`);
+  }
+  return errors;
+}
+
+function getChangedTargets(rootDir, baseRef) {
+  const output = execFileSync(
+    'git',
+    ['diff', '--name-only', '--diff-filter=ACMR', `${baseRef}...HEAD`],
+    { cwd: rootDir, encoding: 'utf8' },
+  );
+
+  const changedPaths = output
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const targets = new Set();
+  const changedSchemaVersions = new Set();
+
+  for (const relPath of changedPaths) {
+    if (DATA_FILE_RE.test(relPath)) {
+      targets.add(relPath);
+    }
+    const schemaMatch = relPath.match(SCHEMA_FILE_RE);
+    if (schemaMatch) {
+      changedSchemaVersions.add(Number(schemaMatch[1]));
+    }
+  }
+
+  if (changedSchemaVersions.size > 0) {
+    for (const dir of listVersionDirs(rootDir)) {
+      for (const file of ['parades.json', 'rutes.json']) {
+        const relPath = `${dir}/${file}`;
+        const absPath = join(rootDir, relPath);
+        if (!existsSync(absPath)) continue;
+        try {
+          const parsed = JSON.parse(readFileSync(absPath, 'utf8'));
+          if (changedSchemaVersions.has(parsed?.schema_version)) {
+            targets.add(relPath);
+          }
+        } catch {
+          targets.add(relPath);
+        }
+      }
+    }
+  }
+
+  return [...targets].sort();
+}
+
+function main() {
+  const { rootDir, baseRef } = parseArgs(process.argv.slice(2));
+  let targetFiles;
+
+  if (baseRef) {
+    targetFiles = getChangedTargets(rootDir, baseRef);
+    if (targetFiles.length === 0) {
+      console.log(`No versioned data files or schemas changed since ${baseRef}; skipping validation.`);
+      return;
+    }
+  } else {
+    const versionDirs = listVersionDirs(rootDir);
+    if (versionDirs.length === 0) {
+      console.error(`No numeric version directories found in ${rootDir}`);
+      process.exit(1);
+    }
+    targetFiles = versionDirs.flatMap((dir) => [`${dir}/parades.json`, `${dir}/rutes.json`]);
   }
 
   const allErrors = [];
-
-  for (const dir of versionDirs) {
-    const version = Number(dir);
-    const paradesPath = join(dir, 'parades.json');
-    const rutesPath = join(dir, 'rutes.json');
-
-    let paradesData;
-    try {
-      paradesData = JSON.parse(readFileSync(join(rootDir, paradesPath), 'utf8'));
-    } catch (err) {
-      allErrors.push(`${paradesPath}: failed to read/parse JSON (${err.message})`);
-    }
-
-    let rutesData;
-    try {
-      rutesData = JSON.parse(readFileSync(join(rootDir, rutesPath), 'utf8'));
-    } catch (err) {
-      allErrors.push(`${rutesPath}: failed to read/parse JSON (${err.message})`);
-    }
-
-    if (paradesData !== undefined) {
-      allErrors.push(...validateParades(paradesData, version, paradesPath));
-    }
-    if (rutesData !== undefined) {
-      allErrors.push(...validateRutes(rutesData, version, rutesPath));
-    }
-
-    console.log(`Validated version ${dir}: ${paradesPath}, ${rutesPath}`);
+  for (const relPath of targetFiles) {
+    allErrors.push(...validateDataFile(rootDir, relPath));
   }
 
   if (allErrors.length > 0) {
@@ -274,7 +406,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log(`\nAll ${versionDirs.length} version(s) valid.`);
+  console.log(`\nAll ${targetFiles.length} file(s) valid.`);
 }
 
 main();

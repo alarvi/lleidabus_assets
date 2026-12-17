@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/parades.schema.json",
+  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/1/parades.schema.json",
   "title": "Lleidabus Stops Data (parades.json)",
   "description": "Schema for versioned parades.json files consumed by the lleidabus app.",
   "type": "object",
@@ -12,7 +12,7 @@
     },
     "schema_version": {
       "type": "integer",
-      "minimum": 1
+      "const": 1
     },
     "stops": {
       "type": "array",
