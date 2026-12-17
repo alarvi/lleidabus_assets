@@ -2,10 +2,13 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import Ajv2020 from 'ajv/dist/2020.js';
 
-const HEX_COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 const DATA_FILE_RE = /^(\d+)\/(parades|rutes)\.json$/;
 const SCHEMA_FILE_RE = /^schemas\/(\d+)\//;
+
+const ajv = new Ajv2020({ allErrors: true, strict: false });
+const validatorCache = new Map();
 
 function isPlainObject(value) {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -13,14 +16,6 @@ function isPlainObject(value) {
 
 function isFiniteInt(value, min = -Infinity) {
   return typeof value === 'number' && Number.isInteger(value) && Number.isFinite(value) && value >= min;
-}
-
-function isFiniteNum(value, min = -Infinity, max = Infinity) {
-  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max;
-}
-
-function isNonEmptyString(value) {
-  return typeof value === 'string' && value.trim().length > 0;
 }
 
 function parseArgs(argv) {
@@ -58,7 +53,13 @@ function listVersionDirs(rootDir) {
     .sort((a, b) => Number(a) - Number(b));
 }
 
-function loadSchemaForFile(rootDir, schemaVersion, kind, filePath) {
+function getCompiledValidator(rootDir, schemaVersion, kind, filePath) {
+  const schemaRelPath = join('schemas', String(schemaVersion), `${kind}.schema.json`);
+  const cacheKey = `${rootDir}:${schemaRelPath}`;
+  if (validatorCache.has(cacheKey)) {
+    return { validate: validatorCache.get(cacheKey), schemaRelPath };
+  }
+
   const schemaDir = join(rootDir, 'schemas', String(schemaVersion));
   if (!existsSync(schemaDir) || !statSync(schemaDir).isDirectory()) {
     return {
@@ -66,7 +67,6 @@ function loadSchemaForFile(rootDir, schemaVersion, kind, filePath) {
     };
   }
 
-  const schemaRelPath = join('schemas', String(schemaVersion), `${kind}.schema.json`);
   const schemaAbsPath = join(rootDir, schemaRelPath);
   if (!existsSync(schemaAbsPath)) {
     return {
@@ -74,216 +74,25 @@ function loadSchemaForFile(rootDir, schemaVersion, kind, filePath) {
     };
   }
 
+  let schema;
   try {
-    const schema = JSON.parse(readFileSync(schemaAbsPath, 'utf8'));
-    const expectedConst = schema?.properties?.schema_version?.const;
-    if (expectedConst !== undefined && expectedConst !== schemaVersion) {
-      return {
-        error: `${schemaRelPath}: schema_version const (${expectedConst}) does not match folder (${schemaVersion})`,
-      };
-    }
-    return { schema, schemaRelPath };
+    schema = JSON.parse(readFileSync(schemaAbsPath, 'utf8'));
   } catch (err) {
     return {
       error: `${schemaRelPath}: failed to parse schema JSON (${err.message})`,
     };
   }
-}
 
-function validateParadesV1(data, expectedVersion, filePath) {
-  const errors = [];
-
-  if (!isFiniteInt(data.version, 1) || data.version !== expectedVersion) {
-    errors.push(`${filePath}: version must be integer ${expectedVersion}, got ${JSON.stringify(data.version)}`);
-  }
-
-  if (!Array.isArray(data.stops)) {
-    errors.push(`${filePath}: stops must be an array`);
-    return errors;
-  }
-
-  const seenIds = new Set();
-  data.stops.forEach((stop, index) => {
-    const prefix = `${filePath}: stops[${index}]`;
-    if (!isPlainObject(stop)) {
-      errors.push(`${prefix} must be an object`);
-      return;
-    }
-    if (!isFiniteInt(stop.id, 1)) {
-      errors.push(`${prefix}.id must be an integer >= 1`);
-    } else if (seenIds.has(stop.id)) {
-      errors.push(`${prefix}.id (${stop.id}) is duplicated`);
-    } else {
-      seenIds.add(stop.id);
-    }
-    if (!isNonEmptyString(stop.name)) {
-      errors.push(`${prefix}.name must be a non-empty string`);
-    }
-    if (!isFiniteNum(stop.latitude, -90, 90)) {
-      errors.push(`${prefix}.latitude must be a finite number in [-90, 90]`);
-    }
-    if (!isFiniteNum(stop.longitude, -180, 180)) {
-      errors.push(`${prefix}.longitude must be a finite number in [-180, 180]`);
-    }
-  });
-
-  return errors;
-}
-
-function validateVariant(variant, prefix, errors) {
-  if (!isPlainObject(variant)) {
-    errors.push(`${prefix} must be an object`);
-    return;
-  }
-  if (!isNonEmptyString(variant.id)) {
-    errors.push(`${prefix}.id must be a non-empty string`);
-  }
-  if (!isNonEmptyString(variant.name)) {
-    errors.push(`${prefix}.name must be a non-empty string`);
-  }
-  if (!Array.isArray(variant.stop_ids) || variant.stop_ids.length === 0) {
-    errors.push(`${prefix}.stop_ids must be a non-empty array of integers`);
-  } else {
-    variant.stop_ids.forEach((id, i) => {
-      if (!isFiniteInt(id, 1)) {
-        errors.push(`${prefix}.stop_ids[${i}] must be an integer >= 1`);
-      }
-    });
-  }
-
-  if (!Array.isArray(variant.branches)) {
-    errors.push(`${prefix}.branches must be an array`);
-  } else {
-    variant.branches.forEach((branch, bi) => {
-      const bPrefix = `${prefix}.branches[${bi}]`;
-      if (!isPlainObject(branch)) {
-        errors.push(`${bPrefix} must be an object`);
-        return;
-      }
-      if (!isFiniteInt(branch.from_stop_id, 1)) {
-        errors.push(`${bPrefix}.from_stop_id must be an integer >= 1`);
-      }
-      if (!isFiniteInt(branch.merge_stop_id, 1)) {
-        errors.push(`${bPrefix}.merge_stop_id must be an integer >= 1`);
-      }
-      if (!Array.isArray(branch.options) || branch.options.length !== 2) {
-        errors.push(`${bPrefix}.options must be an array of length 2`);
-      } else {
-        branch.options.forEach((opt, oi) => {
-          if (!Array.isArray(opt)) {
-            errors.push(`${bPrefix}.options[${oi}] must be an array`);
-          } else {
-            opt.forEach((id, si) => {
-              if (!isFiniteInt(id, 1)) {
-                errors.push(`${bPrefix}.options[${oi}][${si}] must be an integer >= 1`);
-              }
-            });
-          }
-        });
-      }
-    });
+  try {
+    const validate = ajv.compile(schema);
+    validatorCache.set(cacheKey, validate);
+    return { validate, schemaRelPath };
+  } catch (err) {
+    return {
+      error: `${schemaRelPath}: failed to compile schema (${err.message})`,
+    };
   }
 }
-
-function validateRutesV1(data, expectedVersion, filePath) {
-  const errors = [];
-
-  if (!isFiniteInt(data.version, 1) || data.version !== expectedVersion) {
-    errors.push(`${filePath}: version must be integer ${expectedVersion}, got ${JSON.stringify(data.version)}`);
-  }
-
-  if (data.service_date !== undefined && !isNonEmptyString(data.service_date)) {
-    errors.push(`${filePath}: service_date must be a non-empty string when present`);
-  }
-
-  if (data.data_source !== undefined && !isNonEmptyString(data.data_source)) {
-    errors.push(`${filePath}: data_source must be a non-empty string when present`);
-  }
-
-  if (!Array.isArray(data.routes) || data.routes.length === 0) {
-    errors.push(`${filePath}: routes must be a non-empty array`);
-    return errors;
-  }
-
-  data.routes.forEach((route, index) => {
-    const prefix = `${filePath}: routes[${index}]`;
-    if (!isPlainObject(route)) {
-      errors.push(`${prefix} must be an object`);
-      return;
-    }
-
-    if (!isNonEmptyString(route.line)) {
-      errors.push(`${prefix}.line must be a non-empty string`);
-    }
-    if (!isFiniteInt(route.operator_id, 1)) {
-      errors.push(`${prefix}.operator_id must be an integer >= 1`);
-    }
-    if (typeof route.color !== 'string' || !HEX_COLOR_RE.test(route.color)) {
-      errors.push(`${prefix}.color must be a 6-digit hex color`);
-    }
-    if (typeof route.text_color !== 'string' || !HEX_COLOR_RE.test(route.text_color)) {
-      errors.push(`${prefix}.text_color must be a 6-digit hex color`);
-    }
-    if (!isNonEmptyString(route.name)) {
-      errors.push(`${prefix}.name must be a non-empty string`);
-    }
-    if (!isNonEmptyString(route.source)) {
-      errors.push(`${prefix}.source must be a non-empty string`);
-    }
-
-    if (!isPlainObject(route.map)) {
-      errors.push(`${prefix}.map must be an object`);
-      return;
-    }
-
-    const hasVariants = 'variants' in route.map;
-    if (expectedVersion >= 2 || hasVariants) {
-      if (!Array.isArray(route.map.variants) || route.map.variants.length === 0) {
-        errors.push(`${prefix}.map.variants must be a non-empty array`);
-      } else {
-        route.map.variants.forEach((variant, vi) => {
-          validateVariant(variant, `${prefix}.map.variants[${vi}]`, errors);
-        });
-      }
-    } else {
-      if (!Array.isArray(route.map.stop_ids) || route.map.stop_ids.length === 0) {
-        errors.push(`${prefix}.map.stop_ids must be a non-empty array`);
-      } else {
-        route.map.stop_ids.forEach((id, si) => {
-          if (!isFiniteInt(id, 1)) {
-            errors.push(`${prefix}.map.stop_ids[${si}] must be an integer >= 1`);
-          }
-        });
-      }
-      if (!Array.isArray(route.map.connections)) {
-        errors.push(`${prefix}.map.connections must be an array`);
-      } else {
-        route.map.connections.forEach((conn, ci) => {
-          const cPrefix = `${prefix}.map.connections[${ci}]`;
-          if (!isPlainObject(conn)) {
-            errors.push(`${cPrefix} must be an object`);
-            return;
-          }
-          if (!Array.isArray(conn.stop_ids) || !conn.stop_ids.every((id) => isFiniteInt(id, 1))) {
-            errors.push(`${cPrefix}.stop_ids must be an array of integers >= 1`);
-          }
-          if (typeof conn.closed !== 'boolean') {
-            errors.push(`${cPrefix}.closed must be a boolean`);
-          }
-        });
-      }
-    }
-  });
-
-  return errors;
-}
-
-const VALIDATORS = {
-  1: {
-    parades: validateParadesV1,
-    rutes: validateRutesV1,
-  },
-};
 
 function validateDataFile(rootDir, relPath) {
   const match = relPath.match(DATA_FILE_RE);
@@ -306,22 +115,32 @@ function validateDataFile(rootDir, relPath) {
     return [`${relPath}: root must be an object`];
   }
 
+  const errors = [];
+
+  if (!isFiniteInt(data.version, 1) || data.version !== expectedVersion) {
+    errors.push(`${relPath}: version must match directory (${expectedVersion}), got ${JSON.stringify(data.version)}`);
+  }
+
   if (!isFiniteInt(data.schema_version, 1)) {
-    return [`${relPath}: schema_version is missing or not an integer >= 1`];
+    errors.push(`${relPath}: schema_version is missing or not an integer >= 1`);
+    return errors;
   }
 
-  const schemaVersion = data.schema_version;
-  const schemaResult = loadSchemaForFile(rootDir, schemaVersion, kind, relPath);
+  const schemaResult = getCompiledValidator(rootDir, data.schema_version, kind, relPath);
   if (schemaResult.error) {
-    return [schemaResult.error];
+    errors.push(schemaResult.error);
+    return errors;
   }
 
-  const validator = VALIDATORS[schemaVersion]?.[kind];
-  if (!validator) {
-    return [`${relPath}: no validator registered for schema_version ${schemaVersion} (${kind})`];
+  const valid = schemaResult.validate(data);
+  if (!valid) {
+    for (const err of schemaResult.validate.errors ?? []) {
+      const path = err.instancePath ? `${relPath}${err.instancePath}` : relPath;
+      errors.push(`${path}: ${err.message}`);
+    }
+    return errors;
   }
 
-  const errors = validator(data, expectedVersion, relPath);
   if (errors.length === 0) {
     console.log(`Validated ${relPath} against ${schemaResult.schemaRelPath}`);
   }
