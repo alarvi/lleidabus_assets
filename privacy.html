@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de privadesa - Lleidabus</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1c1e21;
+      --muted: #5f6368;
+      --card: #f6f8fa;
+      --accent: #a60046;
+      --border: #e1e4e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #e8eaed;
+        --muted: #9aa0a6;
+        --card: #1e1e1e;
+        --accent: #ff4d8d;
+        --border: #2c2c2c;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      margin: 0;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.25rem;
+      color: var(--accent);
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    a {
+      color: var(--accent);
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de privadesa de Lleidabus</h1>
+    <p class="updated"><strong>Última actualització:</strong> 19 de desembre de 2026</p>
+
+    <p>
+      Aquesta política de privadesa descriu com l'aplicació mòbil <strong>Lleidabus</strong> (<code>lleida.bus</code>)
+      tracta la informació quan l'utilitzes al teu dispositiu Android.
+    </p>
+
+    <h2>1. Dades que recopilem directament</h2>
+    <p>
+      Lleidabus <strong>no requereix registre ni compte d'usuari</strong> i no recopila directament dades personals
+      identificatives com el nom, el correu electrònic o el número de telèfon.
+    </p>
+    <p>
+      Les teves parades preferides i la memòria cau de dades de línies i parades s'emmagatzemen
+      <strong>localment al teu dispositiu</strong>.
+    </p>
+
+    <h2>2. Permisos del dispositiu</h2>
+    <p>L'aplicació pot sol·licitar els permisos següents, sempre de manera opcional i sota el teu control:</p>
+    <ul>
+      <li>
+        <strong>Ubicació (en primer pla):</strong> s'utilitza únicament per mostrar la teva posició actual al mapa i
+        ajudar-te a trobar parades properes. Aquesta ubicació no s'emmagatzema en servidors propis del desenvolupador.
+      </li>
+      <li>
+        <strong>Càmera:</strong> s'utilitza exclusivament per escanejar codis QR de les parades d'autobús i obrir-ne la
+        informació corresponent. No s'enregistren, s'emmagatzemen ni s'envien imatges ni vídeos.
+      </li>
+    </ul>
+
+    <h2>3. Serveis de tercers i analítica</h2>
+    <p>
+      Per oferir les funcionalitats de l'aplicació i finançar-ne el manteniment, Lleidabus utilitza serveis de tercers que
+      poden recopilar dades tècniques o identificadors del dispositiu segons les seves pròpies polítiques de privadesa:
+    </p>
+    <ul>
+      <li>
+        <strong>Google AdMob (publicitat):</strong> mostra anuncis dins l'aplicació i utilitza la plataforma de
+        consentiment de Google (UMP) per gestionar les teves preferències a l'Espai Econòmic Europeu i el Regne Unit.
+        AdMob pot utilitzar l'identificador de publicitat d'Android, l'adreça IP i dades d'interacció amb els anuncis.
+        (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privadesa de Google</a>)
+      </li>
+      <li>
+        <strong>Google Maps SDK:</strong> utilitzat per mostrar els mapes interactius de línies i parades.
+        (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privadesa de Google</a>)
+      </li>
+      <li>
+        <strong>PostHog:</strong> utilitzat per a configuració remota (<em>feature flags</em>) i mètriques bàsiques
+        d'ús i rendiment de l'aplicació.
+        (<a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">Política de privadesa de PostHog</a>)
+      </li>
+      <li>
+        <strong>Consultes de dades públiques de transport:</strong> per mostrar els temps d'arribada en temps real i
+        actualitzar el catàleg de línies i parades, l'aplicació realitza peticions HTTP a pàgines públiques de Moventis
+        (<code>moventis.es</code>) i al repositori públic <code>lleidabus_assets</code> a GitHub.
+      </li>
+    </ul>
+
+    <h2>4. Privadesa dels menors</h2>
+    <p>
+      Lleidabus és una aplicació informativa d'ús general i no està adreçada específicament a menors de 13 anys. No
+      recopilem conscientment dades personals de menors.
+    </p>
+
+    <h2>5. Canvis en aquesta política</h2>
+    <p>
+      Podem actualitzar aquesta política de privadesa periòdicament per reflectir millores o canvis normatius. Qualsevol
+      actualització es publicarà en aquesta mateixa pàgina amb la data revisada.
+    </p>
+
+    <h2>6. Contacte</h2>
+    <div class="box">
+      <p>Si tens qualsevol dubte o sol·licitud sobre aquesta política de privadesa, pots contactar amb el desenvolupador a través de:</p>
+      <ul>
+        <li><strong>Correu electrònic:</strong> <a href="mailto:lleidaapps@gmail.com">lleidaapps@gmail.com</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
