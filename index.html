@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lleidabus — Autobusos urbans de Lleida en temps real</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1c1e21;
+      --muted: #5f6368;
+      --card: #f6f8fa;
+      --accent: #a60046;
+      --accent-hover: #870039;
+      --border: #e1e4e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --fg: #e8eaed;
+        --muted: #9aa0a6;
+        --card: #1e1e1e;
+        --accent: #ff4d8d;
+        --accent-hover: #ff70a4;
+        --border: #2c2c2c;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      margin: 0;
+      padding: 32px 16px 56px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 4px;
+      color: var(--accent);
+    }
+    .tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      margin-bottom: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-top: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .disclaimer {
+      margin-top: 28px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <img class="app-icon" src="./icon.png" alt="Icona de Lleidabus" width="96" height="96" />
+      <div>
+        <h1>Lleidabus</h1>
+        <p class="tagline">Autobusos urbans de Lleida en temps real</p>
+      </div>
+    </header>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="https://play.google.com/store/apps/details?id=lleida.bus" target="_blank" rel="noopener noreferrer">
+        Descarrega a Google Play
+      </a>
+      <a class="btn-secondary" href="./privacy.html">Política de privadesa</a>
+    </div>
+
+    <p>
+      Consulta tota la informació del servei d'autobusos urbans de Lleida de manera ràpida, clara i sempre a mà.
+    </p>
+
+    <h2>Funcionalitats principals</h2>
+    <div class="features">
+      <div class="card">
+        <strong>Línies i recorreguts</strong>
+        <p>Explora totes les línies, variants i parades del recorregut amb cercador integrat.</p>
+      </div>
+      <div class="card">
+        <strong>Temps d'arribada en temps real</strong>
+        <p>Consulta quan falta perquè passi el proper autobús a cada parada.</p>
+      </div>
+      <div class="card">
+        <strong>Mapa interactiu</strong>
+        <p>Visualitza les parades i els recorreguts sobre el mapa, filtra per línia i ubica't fàcilment.</p>
+      </div>
+      <div class="card">
+        <strong>Preferits en directe</strong>
+        <p>Desa les teves parades habituals per consultar-ne els propers autobusos d'un cop d'ull.</p>
+      </div>
+      <div class="card">
+        <strong>Escàner QR</strong>
+        <p>Escaneja el codi QR de qualsevol parada per veure'n els horaris a l'instant.</p>
+      </div>
+      <div class="card">
+        <strong>Tarifes</strong>
+        <p>Consulta els bitllets i abonaments vigents de la xarxa urbana.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Nota:</strong> aquesta aplicació és un projecte independent i no és una aplicació oficial de Moventis ni de l'Ajuntament de Lleida.
+    </p>
+
+    <footer>
+      <a href="./privacy.html">Política de privadesa</a>
+      <a href="mailto:lleidaapps@gmail.com">lleidaapps@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
