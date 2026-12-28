@@ -4,7 +4,10 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 
-const DATA_FILE_RE = /^(\d+)\/(parades|rutes)\.json$/;
+const REQUIRED_DATA_FILES = ['parades.json', 'rutes.json'];
+const OPTIONAL_DATA_FILES = ['route-shapes.json'];
+const ALL_DATA_FILES = [...REQUIRED_DATA_FILES, ...OPTIONAL_DATA_FILES];
+const DATA_FILE_RE = /^(\d+)\/(parades|rutes|route-shapes)\.json$/;
 const SCHEMA_FILE_RE = /^schemas\/(\d+)\//;
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -97,7 +100,7 @@ function getCompiledValidator(rootDir, schemaVersion, kind, filePath) {
 function validateDataFile(rootDir, relPath) {
   const match = relPath.match(DATA_FILE_RE);
   if (!match) {
-    return [`${relPath}: unexpected file path (expected <version>/(parades|rutes).json)`];
+    return [`${relPath}: unexpected file path (expected <version>/(parades|rutes|route-shapes).json)`];
   }
 
   const expectedVersion = Number(match[1]);
@@ -174,7 +177,7 @@ function getChangedTargets(rootDir, baseRef) {
 
   if (changedSchemaVersions.size > 0) {
     for (const dir of listVersionDirs(rootDir)) {
-      for (const file of ['parades.json', 'rutes.json']) {
+      for (const file of ALL_DATA_FILES) {
         const relPath = `${dir}/${file}`;
         const absPath = join(rootDir, relPath);
         if (!existsSync(absPath)) continue;
@@ -209,7 +212,16 @@ function main() {
       console.error(`No numeric version directories found in ${rootDir}`);
       process.exit(1);
     }
-    targetFiles = versionDirs.flatMap((dir) => [`${dir}/parades.json`, `${dir}/rutes.json`]);
+    targetFiles = versionDirs.flatMap((dir) => {
+      const files = REQUIRED_DATA_FILES.map((file) => `${dir}/${file}`);
+      for (const file of OPTIONAL_DATA_FILES) {
+        const relPath = `${dir}/${file}`;
+        if (existsSync(join(rootDir, relPath))) {
+          files.push(relPath);
+        }
+      }
+      return files;
+    });
   }
 
   const allErrors = [];

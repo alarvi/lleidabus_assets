@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alarvi.github.io/lleidabus_assets/schemas/1/route-shapes.schema.json",
+  "title": "Lleidabus Route Shapes Data (route-shapes.json)",
+  "description": "Schema for versioned road-snapped route-shapes.json files consumed by the lleidabus app.",
+  "type": "object",
+  "required": ["version", "schema_version", "edges"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "epsilon_meters": {
+      "type": "number",
+      "minimum": 0
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edges": {
+      "type": "object",
+      "description": "Map of directed consecutive stop pairs ('fromStopId->toStopId') to Google Encoded Polyline strings (1e5 precision).",
+      "propertyNames": {
+        "pattern": "^[0-9]+->[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "route_overrides": {
+      "type": "object",
+      "description": "Optional line-specific encoded polyline overrides ('LINE:fromStopId->toStopId').",
+      "propertyNames": {
+        "pattern": "^[^:]+:[0-9]+->[0-9]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
